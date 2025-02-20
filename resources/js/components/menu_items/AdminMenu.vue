@@ -1,6 +1,7 @@
 <template>
     <nav class="left-menu">
-        <a @click="goJournal" class="link-menu" href="#">Классный журнал</a>
+        <a @click="goJournal" class="link-menu" href="#">Классный журнал</a> <span class="link-menu">|</span>
+        <a @click="goCourse" class="link-menu" href="#">Учебные материалы</a> <span class="link-menu">|</span>
     </nav>
 </template>
 
@@ -12,6 +13,9 @@ export default {
     methods:{
         goJournal(){
             router.push({name: 'Journal'})
+        },
+        goCourse(){
+            router.push({name : 'course'})
         }
     }
 }

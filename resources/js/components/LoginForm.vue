@@ -32,8 +32,10 @@ export default {
         login(){
             axios.post('/login', this.user)
             .then((response) => {
-                this.$store.dispatch('auth/login', response.data)
-                router.push({name: 'Home'})
+                console.log(response.data);
+
+                // this.$store.dispatch('auth/login', response.data)
+                // router.push({name: 'Home'})
             })
             .catch((error) => {
                 if (error.response){

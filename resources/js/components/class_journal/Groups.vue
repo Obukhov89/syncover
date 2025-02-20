@@ -24,9 +24,16 @@
         </button>
     </div>
     <div class="containerGroupDisciple">
-        <button class="btnDis" v-for="disciple in arrDis" :key="disciple.id">
-            {{ disciple.nameDiscipline }}
-        </button>
+        <div v-for="disciple in arrDis" :key="disciple.id">
+            <button class="btnDis"  @click="checkJournal(disciple.id)">
+                {{ disciple.nameDiscipline }}
+            </button>
+            <div class="container_btn">
+                <button class="btnDisMinLeft">Классный журнал</button>
+                <button class="btnDisMinRight">Учебный курс</button>
+            </div>
+        </div>
+
     </div>
 
 </template>
@@ -34,6 +41,8 @@
 <script>
 
 import axios from "axios";
+import {mapState} from "vuex/dist/vuex.mjs";
+import router from "../../router";
 
 export default {
     name: "GroupsList",
@@ -42,6 +51,13 @@ export default {
             arrGroups: [],
             arrDis: [],
             id_group: 0
+        }
+    },
+    computed:{
+        ...mapState('auth', ['store']),
+
+        getUserId(){
+            return this.$store.state.auth.id_user
         }
     },
     methods: {
@@ -62,6 +78,32 @@ export default {
                 this.arrDis = response.data
                 console.log(this.arrDis)
             });
+        },
+
+        checkJournal(disciple){
+            let data = {
+                id_group: this.id_group,
+                id_disciple: disciple
+            }
+
+            axios.post('/check_journal', data).then((response) => {
+
+                let payload = {
+                    id_group: this.id_group,
+                    id_disciple: disciple,
+                    id_teacher: this.getUserId
+                }
+                if(response.data.length === 0){
+                    axios.post('/createJournal', payload).then((response) => {
+                        console.log(response.data)
+                        router.push({name: 'journal',
+                            query:{group_id: this.id_group, disciple_id: payload.id_disciple}})
+                    })
+                }else {
+                    router.push({name: 'journal',
+                        query:{group_id: this.id_group, disciple_id: payload.id_disciple}})
+                }
+            })
         }
     },
 
@@ -95,6 +137,30 @@ export default {
     color: #7e7e7e;
 }
 
+.btnDisMinLeft{
+    margin-left: 5px;
+    width: 95px;
+    height: 35px;
+    border: none;
+    border-radius: 2px;
+    background-color: #1f6d17;
+    color: #eeeeee;
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+
+}
+.btnDisMinRight{
+    margin: 0 -4px 0 43px;
+    width: 95px;
+    height: 35px;
+    border: none;
+    border-radius: 2px;
+    background-color: #1f6d17;
+    color: #eeeeee;
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+}
+
 .btnGroup {
     width: 150px;
     height: 40px;
@@ -120,5 +186,13 @@ export default {
     margin-left: 5px;
     margin-top: 10px;
     box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.5);
+}
+
+.container_btn{
+    margin-top: 0.5rem;
+    width: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
 }
 </style>

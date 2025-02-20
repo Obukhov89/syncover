@@ -6,7 +6,8 @@ export default {
         second_name: '',
         email: '',
         id_role: 0,
-        name_role: ''
+        name_role: '',
+        id_user: 0
     },
     actions:{
         login({commit}, payload) {
@@ -24,6 +25,7 @@ export default {
             store.email = payload.email
             store.id_role = payload.id_role
             store.name_role = payload.name_role
+            store.id_user = payload.id_user
         }
     }
 }
