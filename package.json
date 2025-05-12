@@ -13,9 +13,12 @@
     "dependencies": {
         "@vitejs/plugin-vue": "^5.0.2",
         "dayjs": "^1.11.10",
+        "pinia": "^3.0.1",
+        "pinia-plugin-persistedstate": "^4.2.0",
         "vue": "^3.4.6",
         "vue-loader": "^17.4.2",
         "vue-router": "^4.2.5",
-        "vuex": "^4.1.0"
+        "vuedraggable": "^4.1.0",
+        "vuex-persistedstate": "^4.1.0"
     }
 }

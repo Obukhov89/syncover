@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\TestController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\GroupController;
@@ -28,6 +29,8 @@ Route::post('/getDiscipline', [DisciplineController::class, 'get_discipline']);
 Route::post('/check_journal', [ClassJournalController::class, 'check_journal']);
 Route::post('/createJournal', [ClassJournalController::class, 'create_journal']);
 Route::post('/getListStudents', [ClassJournalController::class, 'get_list_students']);
+
+Route::post('/saveTest', [TestController::class, 'save']);
 
 Route::get('/{vue_capture?}', function () {
     return view('app');

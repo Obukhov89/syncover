@@ -1,41 +1,32 @@
 <template>
     <nav class="left-menu">
-        <a @click="goJournal" class="link-menu" href="#">Классный журнал</a> <span class="link-menu">|</span>
-        <a @click="goCourse" class="link-menu" href="#">Учебные материалы</a> <span class="link-menu">|</span>
+        <img class="logo" src="../../../../public/img/LogoPpiSmall.png">
+        <router-link class="link_menu" to="/test/new">Создание тестов</router-link>
     </nav>
 </template>
 
-<script>
-import router from "../../router";
-
-export default {
-    name: "AdminMenu",
-    methods:{
-        goJournal(){
-            router.push({name: 'Journal'})
-        },
-        goCourse(){
-            router.push({name : 'course'})
-        }
-    }
-}
-</script>
+<script></script>
 
 <style scoped>
 .left-menu {
-    border-top: 1px solid white;
     display: flex;
-    height: 70px;
+    flex-direction: column;
+    align-items: center;
 }
 
-.link-menu {
-    margin-left: 15px;
-    padding-top: 1rem;
+.link_menu {
+    font-family: 'Roboto', sans-serif;
     text-decoration: none;
-    font-family: Roboto, sans-serif;
-    font-size: 14px;
-    font-weight: 400;
-    text-transform: uppercase;
-    color: white;
+    color: black;
+    font-size: 18px;
+}
+
+.logo {
+    width: 75px;
+    margin: 15px 0 30px 0;
+}
+
+.left-menu a {
+    margin: 10px 0;
 }
 </style>

@@ -7,8 +7,8 @@ use Illuminate\Http\JsonResponse;
 
 class AuthException extends Exception
 {
-    public function render(): JsonResponse
+    public function notFoundException(): JsonResponse
     {
-        return response()->json(['error' => $this->getMessage()], 401);
+        return response()->json(['error' => $this->getMessage()], 404);
     }
 }
