@@ -2,7 +2,6 @@
     <div>
         <div class="counter_container">
             <p class="title_page">Создание нового теста</p>
-
         </div>
         <input v-model="testName" class="input_text" placeholder="Название теста">
         <div class="counter_container">
@@ -53,6 +52,7 @@ import SingleChoice from '@/components/views/questions/SingleChoice.vue';
 import MultipleChoise from '@/components/views/questions/MultipleChoise.vue';
 import MatchingChoice from "@/components/views/questions/MatchingChoice.vue";
 import {save_test} from "@/services/TestService.js";
+import {useRoute} from "vue-router";
 
 export default {
 
@@ -61,8 +61,13 @@ export default {
         return {
             countGenerate: 0,
             questions: [],
-            testName: ''
+            testName: '',
+            course_id: null
         }
+    },
+    created() {
+        const route = useRoute();
+        this.course_id = route.query.course_id ?? null;
     },
     methods: {
         generateQuestions() {
@@ -108,7 +113,7 @@ export default {
         },
 
         saveTest() {
-            const payload = save_test(this.testName, this.questions, this.countGenerate);
+            const payload = save_test(this.testName, this.questions, this.countGenerate, this.course_id);
         }
     }
 }

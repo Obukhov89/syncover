@@ -14,8 +14,8 @@ class Role extends Model
 
     protected $fillable = ['name'];
 
-    public function users()
+    public function users(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
     {
-        return $this->belongsToMany(User::class, 'role_user', 'idRole', 'idUser');
+        return $this->belongsToMany(User::class);
     }
 }

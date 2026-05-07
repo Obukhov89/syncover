@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Test extends Model
 {
 
-    protected $fillable = ['test_name', 'count_questions'];
+    protected $fillable = ['test_name', 'id_course', 'count_questions'];
 
 
     public function question(): \Illuminate\Database\Eloquent\Relations\HasMany

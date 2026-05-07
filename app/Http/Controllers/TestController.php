@@ -23,4 +23,13 @@ class TestController extends Controller
             return response()->json(['error' => $exception->getMessage()]);
         }
     }
+
+    public function getTestsName(){
+        return response()->json($this->testService->getTestsName());
+    }
+
+    public function linkTestToCourse(Request $request){
+        $data = $request->all();
+        return response()->json($data);
+    }
 }

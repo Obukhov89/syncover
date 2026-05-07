@@ -12,11 +12,11 @@ class TestService
         return DB::transaction(function () use ($data) {
             $test = Test::create([
                 'test_name' => $data['test_name'],
-                'count_question' =>intval($data['count_questions']),
+                'id_course' => intval($data['id_course']),
+                'count_question' => intval($data['count_questions']),
             ]);
 
             foreach ($data['questions'] as $questionData) {
-                // Добавляем test_id при создании вопроса
                 $question = $test->question()->create([
                     'id_test' => $test->id,
                     'text' => $questionData['text'],
@@ -45,5 +45,20 @@ class TestService
 
             return $test;
         });
+    }
+
+    public function getTestsName()
+    {
+        return Test::select('id', 'test_name')
+            ->where('id_course', '=', null)
+            ->get()
+            ->toArray();
+    }
+
+    public function linkTestToCourse(array $data)
+    {
+        foreach ($data as $key => $val){
+
+        }
     }
 }

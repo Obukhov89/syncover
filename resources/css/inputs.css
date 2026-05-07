@@ -1,0 +1,42 @@
+.custom-checkbox input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+/* Кастомный чекбокс */
+.checkmark {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #666;
+    border-radius: 3px;
+    background-color: white;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* При наведении */
+.custom-checkbox:hover .checkmark {
+    border-color: #007bff;
+    background-color: #f8f9fa;
+}
+
+/* Когда чекбокс отмечен */
+.custom-checkbox input:checked ~ .checkmark {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+/* Галочка (можно заменить на крестик или оставить пустым) */
+.custom-checkbox input:checked ~ .checkmark::after {
+    content: "✓";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+}

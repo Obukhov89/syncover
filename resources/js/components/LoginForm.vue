@@ -14,7 +14,6 @@
 <script>
 import axios from "axios";
 import {useAuthStore} from "../store/auth.store.js";
-// import router from "../router";
 
 export default {
     name: "LoginForm",
@@ -33,7 +32,6 @@ export default {
                 .then((response) => {
                     console.log(response.data);
                     auth.login(response.data);
-                    // router.push({name: 'Home'})
                 })
                 .catch((error) => {
                     if (error.response) {

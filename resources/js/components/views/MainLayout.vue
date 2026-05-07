@@ -5,12 +5,12 @@
             <MainHeader/>
         </header>
         <aside class="sidebar">
-            <AdminMenu/>
+            <router-view name="menu"/>
         </aside>
         <main class="main">
             <router-view/>
         </main>
-        <section class="notifications">🔔 Уведомления</section>
+        <section class="notifications"></section>
     </div>
 </template>
 <script>
@@ -23,35 +23,4 @@ export default {
 }
 </script>
 
-<style scoped>
-/* Контейнер сетки */
-.grid-12 {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr); /* 12 равных колонок */
-    gap: 10px; /* Расстояние между колонками */
-    margin: 20px;
-    padding: 10px;
-    border: 1px dashed #ccc;
-}
-
-/* Стили для демонстрационных колонок */
-.col-demo {
-    height: 50px;
-    background: rgba(0, 100, 200, 0.2);
-    border: 1px solid #036008;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/* Стили для номеров колонок */
-.col-number {
-    height: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-    color: #036008;
-    background: rgba(3, 96, 8, 0.1);
-}
-</style>
+<style scoped></style>

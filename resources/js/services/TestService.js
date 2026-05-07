@@ -1,9 +1,10 @@
 import axios from "axios";
 
-export function save_test(testName, questions, countGenerate) {
+export function save_test(testName, questions, countGenerate, course_id) {
     const requestData = {
         test_name: testName,
         count_questions: countGenerate,
+        id_course: course_id,
         questions: questions.map(q => {
             const base = {
                 type_question: q.selectedType || '1',
@@ -48,4 +49,29 @@ export function save_test(testName, questions, countGenerate) {
             console.error('Ошибка при сохранении теста:', error);
             throw error;
         });
+}
+
+export function getTestsName() {
+    return axios.get('/getTestsName')
+        .then(response => {
+            return response.data
+        })
+        .catch(error => {
+            throw error;
+        })
+}
+
+export function linkTestToCourse(arrId) {
+
+    let objData = arrId.reduce((acc, test, i) => ({
+        ...acc, [`testId_${i + 1}`]: test
+    }), {});
+
+    return axios.post('/linkTest', objData)
+        .then((response) => {
+            console.log(response)
+        })
+        .catch(error => {
+            throw error;
+        })
 }

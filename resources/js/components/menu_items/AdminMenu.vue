@@ -1,32 +1,32 @@
 <template>
     <nav class="left-menu">
-        <img class="logo" src="../../../../public/img/LogoPpiSmall.png">
-        <router-link class="link_menu" to="/test/new">Создание тестов</router-link>
+        <img class="logo" src="../../../../public/img/LogoPpiSmall_redesign.png">
+        <router-link v-if="id_role === 1" class="link_menu" to="/">Управление пользователями</router-link>
+        <router-link v-if="[1,2].includes(id_role)" class="link_menu" to="/">Управление курсами</router-link>
+        <router-link v-if="id_role === 3" class="link_menu" to="/">Моя группа</router-link>
+        <router-link v-if="[1,2].includes(id_role)" class="link_menu" to="/">Управление учебными группами</router-link>
+        <router-link v-if="[1,2].includes(id_role)" class="link_menu" to="/">Аналитика успеваемости</router-link>
+        <router-link v-if="[1,2].includes(id_role)" class="link_menu" to="/course/list">Список учебных тем</router-link>
+        <router-link v-if="id_role === 3" class="link_menu" to="/course/list">Мои курсы</router-link>
+        <router-link v-if="id_role === 3" class="link_menu" to="/course/list">Мои тесты</router-link>
+        <router-link v-if="[1,2].includes(id_role)" class="link_menu" to="/course/new">Добавить учебную тему</router-link>
+        <router-link v-if="[1,2].includes(id_role)" class="link_menu" to="/test/new">Создать тест</router-link>
     </nav>
 </template>
 
-<script></script>
+<script setup>
+import {onMounted, ref} from 'vue'
+import {useAuthStore} from "@/store/auth.store.js"
 
-<style scoped>
-.left-menu {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
+const authStore = useAuthStore()
+const id_role = ref(0)
 
-.link_menu {
-    font-family: 'Roboto', sans-serif;
-    text-decoration: none;
-    color: black;
-    font-size: 18px;
-}
+onMounted(() => {
+    const arrRoles = authStore.roles
+    if (Array.isArray(arrRoles) && arrRoles.length > 0) {
+        id_role.value = arrRoles[0]
+    }
+})
+</script>
 
-.logo {
-    width: 75px;
-    margin: 15px 0 30px 0;
-}
-
-.left-menu a {
-    margin: 10px 0;
-}
-</style>
+<style scoped></style>
